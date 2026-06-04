@@ -2,6 +2,7 @@
 #define __CC_APPLICATION_PROTOCOL_H__
 
 #include "ccTypes.h"
+#include "platform/CCCommon.h"
 
 NS_CC_BEGIN
 

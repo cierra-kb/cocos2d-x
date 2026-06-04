@@ -151,6 +151,13 @@ THE SOFTWARE.
 #include "platform/win32/CCStdC.h"
 #endif // CC_TARGET_PLATFROM == CC_PLATFORM_WIN32
 
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX)
+#include "platform/linux/CCAccelerometer.h"
+#include "platform/linux/CCApplication.h"
+#include "platform/linux/CCEGLView.h"
+#include "platform/linux/CCGL.h"
+#include "platform/linux/CCStdC.h"
+#endif // CC_TARGET_PLATFORM == CC_PLATFORM_LINUX
 
 // script_support
 #include "script_support/CCScriptSupport.h"

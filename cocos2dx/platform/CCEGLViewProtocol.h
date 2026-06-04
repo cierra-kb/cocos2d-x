@@ -47,6 +47,11 @@ public:
     virtual void    handleTouchesEnd(int num, int ids[], float xs[], float ys[]);
     virtual void    handleTouchesCancel(int num, int ids[], float xs[], float ys[]);
 
+#if CC_TARGET_PLATFORM == CC_PLATFORM_LINUX
+    // Custom addition to handle window resizing.
+    virtual CCSize  getDesignResolution() const;
+#endif
+
 private:
     void getSetOfTouchesEndOrCancel(CCSet& set, int num, int ids[], float xs[], float ys[]);
 protected:
@@ -57,6 +62,10 @@ protected:
     CCSize m_sSizeInPoint;
     CCRect m_rcViewPort;
     char m_szViewName[50];
+
+#if CC_TARGET_PLATFORM == CC_PLATFORM_LINUX
+    CCSize m_sDesignResolution;
+#endif
 };
 
 // end of platform group

@@ -1,4 +1,6 @@
 #include "CCEGLViewProtocol.h"
+#include "CCPlatformMacros.h"
+#include "cocoa/CCGeometry.h"
 #include "touch_dispatcher/CCTouchDispatcher.h"
 #include "touch_dispatcher/CCTouch.h"
 #include "CCDirector.h"
@@ -59,12 +61,25 @@ void CCEGLViewProtocol::setFrameSize(float width, float height)
 {
     m_sSizeInPixel.setSize(width, height);
     m_rcViewPort.size.setSize(width, height);
+
+#if CC_TARGET_PLATFORM == CC_PLATFORM_LINUX
+    if (m_sDesignResolution.width && m_sDesignResolution.height) {
+        setDesignResolutionSize(m_sDesignResolution.width, m_sDesignResolution.height);
+    }
+#endif
 }
 
 CCSize CCEGLViewProtocol::getFrameSize()
 {
     return m_sSizeInPixel;
 }
+
+#if CC_TARGET_PLATFORM == CC_PLATFORM_LINUX
+CCSize CCEGLViewProtocol::getDesignResolution() const
+{
+    return m_sDesignResolution;
+}
+#endif
 
 void CCEGLViewProtocol::setDesignResolutionSize(float width, float height)
 {
@@ -74,6 +89,7 @@ void CCEGLViewProtocol::setDesignResolutionSize(float width, float height)
     }
 
     m_sSizeInPoint.setSize(width, height);
+    m_sDesignResolution.setSize(width, height);
 
     // calculate the factor and the rect of viewport    
     m_fScreenScaleFactor =  MIN((float)m_sSizeInPixel.width / m_sSizeInPoint.width, 
